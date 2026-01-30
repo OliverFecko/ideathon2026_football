@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penalty Shootout Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Penalty Shootout</h1>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <span class="label">Shots:</span>
+                <span id="shots">0</span><span class="label"> / 10</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Goals:</span>
+                <span id="goals">0</span>
+            </div>
+            <div class="score-item">
+                <span class="label">Saves:</span>
+                <span id="saves">0</span>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <div class="goal">
+                <div class="goal-section left"></div>
+                <div class="goal-section center"></div>
+                <div class="goal-section right"></div>
+                <div id="goalkeeper" class="goalkeeper"><span class="right-glove">🧤</span></div>
+            </div>
+            <div id="ball" class="ball">⚽</div>
+        </div>
+
+        <div class="controls">
+            <p class="controls-label">Where do you want to shoot?</p>
+            <div class="buttons-row">
+                <button id="leftBtn" class="shoot-btn">←</button>
+                <button id="centerBtn" class="shoot-btn">↑</button>
+                <button id="rightBtn" class="shoot-btn">→</button>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+        <button id="restartBtn" class="restart-btn hidden">Play Again</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
