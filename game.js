@@ -1,3 +1,54 @@
+// Language translations
+const translations = {
+    en: {
+        title: 'Penalty Shootout',
+        shotsLabel: 'Shots:',
+        goalsLabel: 'Goals:',
+        savesLabel: 'Saves:',
+        controlsLabel: 'Where do you want to shoot?',
+        playAgain: 'Play Again',
+        scored: 'You scored',
+        outOf: 'out of',
+        shots: 'shots',
+        amazing: '🏆 Amazing!',
+        greatJob: '👍 Great job!',
+        notBad: '😊 Not bad!',
+        keepPracticing: '💪 Keep practicing!',
+        inviteFriends: 'Invite your friends to beat your score!',
+        linkCopied: 'Link copied to clipboard! 📋',
+        shareLink: 'Share the link:',
+        shareText: 'I scored {goals} out of {shots} in Penalty Shootout! Can you beat my score?'
+    },
+    de: {
+        title: 'Elfmeterschießen',
+        shotsLabel: 'Schüsse:',
+        goalsLabel: 'Tore:',
+        savesLabel: 'Paraden:',
+        controlsLabel: 'Wohin möchtest du schießen?',
+        playAgain: 'Nochmal spielen',
+        scored: 'Du hast',
+        outOf: 'von',
+        shots: 'Schüssen getroffen',
+        amazing: '🏆 Fantastisch!',
+        greatJob: '👍 Großartig!',
+        notBad: '😊 Nicht schlecht!',
+        keepPracticing: '💪 Weiter üben!',
+        inviteFriends: 'Lade deine Freunde ein, deinen Score zu schlagen!',
+        linkCopied: 'Link in Zwischenablage kopiert! 📋',
+        shareLink: 'Teile den Link:',
+        shareText: 'Ich habe {goals} von {shots} beim Elfmeterschießen getroffen! Kannst du meinen Score schlagen?'
+    }
+};
+
+// Detect language
+function getLanguage() {
+    const userLang = navigator.language || navigator.userLanguage;
+    return userLang.startsWith('de') ? 'de' : 'en';
+}
+
+const currentLang = getLanguage();
+const t = translations[currentLang];
+
 class PenaltyGame {
     constructor() {
         this.shots = 0;
@@ -18,7 +69,19 @@ class PenaltyGame {
         this.rightBtn = document.getElementById('rightBtn');
         this.restartBtn = document.getElementById('restartBtn');
 
+        this.initLanguage();
         this.initEventListeners();
+    }
+
+    initLanguage() {
+        // Update all text elements
+        document.querySelector('h1').textContent = t.title;
+        document.querySelectorAll('.label')[0].textContent = t.shotsLabel;
+        document.querySelectorAll('.label')[1].textContent = ' / 10';
+        document.querySelectorAll('.label')[2].textContent = t.goalsLabel;
+        document.querySelectorAll('.label')[3].textContent = t.savesLabel;
+        document.querySelector('.controls-label').textContent = t.controlsLabel;
+        this.restartBtn.textContent = t.playAgain;
     }
 
     initEventListeners() {
@@ -126,20 +189,19 @@ class PenaltyGame {
     }
 
     endGame() {
-        const percentage = (this.goals / this.maxShots * 100).toFixed(0);
-        let message = `You scored ${this.goals} out of ${this.maxShots} shots`;
+        let message = `${t.scored} ${this.goals} ${t.outOf} ${this.maxShots} ${t.shots}`;
         
         if (this.goals >= 8) {
-            message += ' 🏆 Amazing!';
+            message += ' ' + t.amazing;
         } else if (this.goals >= 6) {
-            message += ' 👍 Great job!';
+            message += ' ' + t.greatJob;
         } else if (this.goals >= 4) {
-            message += ' 😊 Not bad!';
+            message += ' ' + t.notBad;
         } else {
-            message += ' 💪 Keep practicing!';
+            message += ' ' + t.keepPracticing;
         }
 
-        this.messageEl.innerHTML = message + '<br><br><span id="shareBtn" style="color: #667eea; text-decoration: underline; font-weight: bold; cursor: pointer;">Invite your friends to beat your score!</span>';
+        this.messageEl.innerHTML = message + '<br><br><span id="shareBtn" style="color: #667eea; text-decoration: underline; font-weight: bold; cursor: pointer;">' + t.inviteFriends + '</span>';
         this.restartBtn.classList.remove('hidden');
         this.disableButtons();
         
@@ -151,28 +213,28 @@ class PenaltyGame {
 
     shareGame() {
         const url = 'https://oliverfecko.github.io/ideathon2026_football/';
-        const text = `I scored ${this.goals} out of ${this.maxShots} in Penalty Shootout! Can you beat my score?`;
+        const text = t.shareText.replace('{goals}', this.goals).replace('{shots}', this.maxShots);
         
         if (navigator.share) {
             // Use native share API (works on mobile)
             navigator.share({
-                title: 'Penalty Shootout Game',
+                title: t.title,
                 text: text,
                 url: url
             }).catch((error) => {
                 // If share fails or is cancelled, copy to clipboard
                 navigator.clipboard.writeText(url).then(() => {
-                    this.showMessage('Link copied to clipboard! 📋', '');
+                    this.showMessage(t.linkCopied, '');
                 }).catch(() => {
-                    this.showMessage('Share the link: ' + url, '');
+                    this.showMessage(t.shareLink + ' ' + url, '');
                 });
             });
         } else {
             // Fallback for desktop - copy to clipboard
             navigator.clipboard.writeText(url).then(() => {
-                this.showMessage('Link copied to clipboard! 📋', '');
+                this.showMessage(t.linkCopied, '');
             }).catch(() => {
-                this.showMessage('Share the link: ' + url, '');
+                this.showMessage(t.shareLink + ' ' + url, '');
             });
         }
     }
