@@ -127,7 +127,7 @@ class PenaltyGame {
 
     endGame() {
         const percentage = (this.goals / this.maxShots * 100).toFixed(0);
-        let message = `You scored ${this.goals} out of ${this.maxShots} shots (${percentage}%)`;
+        let message = `You scored ${this.goals} out of ${this.maxShots} shots`;
         
         if (this.goals >= 8) {
             message += ' 🏆 Amazing!';
