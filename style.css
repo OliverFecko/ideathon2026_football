@@ -239,6 +239,11 @@ h1 {
     background: none;
     border: none;
     z-index: 10;
+    will-change: transform, bottom, left;
+    -webkit-transform: translateX(-50%) translateZ(0);
+    transform: translateX(-50%) translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
 
 .ball.shoot-left {
