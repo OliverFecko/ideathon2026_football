@@ -454,9 +454,17 @@ h1 {
         height: 50px;
     }
 
-    .goalkeeper > .right-glove {
-        font-size: 18px;
-        right: -20px;
+    .glove-right {
+        width: 18px;
+        height: 18px;
+        right: -12px;
+        top: 6px;
+    }
+
+    .glove-left {
+        width: 18px;
+        height: 18px;
+        left: -12px;
         top: 6px;
     }
 
@@ -464,12 +472,6 @@ h1 {
         width: 24px;
         height: 24px;
         top: -18px;
-    }
-
-    .goalkeeper::after {
-        font-size: 18px;
-        left: -20px;
-        top: 6px;
     }
 
     .ball {
@@ -582,9 +584,17 @@ h1 {
         height: 45px;
     }
 
-    .goalkeeper > .right-glove {
-        font-size: 16px;
-        right: -18px;
+    .glove-right {
+        width: 16px;
+        height: 16px;
+        right: -10px;
+        top: 5px;
+    }
+
+    .glove-left {
+        width: 16px;
+        height: 16px;
+        left: -10px;
         top: 5px;
     }
 
@@ -592,12 +602,6 @@ h1 {
         width: 20px;
         height: 20px;
         top: -16px;
-    }
-
-    .goalkeeper::after {
-        font-size: 16px;
-        left: -18px;
-        top: 5px;
     }
 
     .ball {
