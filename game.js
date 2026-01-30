@@ -127,7 +127,7 @@ class PenaltyGame {
 
     endGame() {
         const percentage = (this.goals / this.maxShots * 100).toFixed(0);
-        let message = `Game Over! You scored ${this.goals} out of ${this.maxShots} shots (${percentage}%)`;
+        let message = `You scored ${this.goals} out of ${this.maxShots} shots (${percentage}%)`;
         
         if (this.goals >= 8) {
             message += ' 🏆 Amazing!';
@@ -139,11 +139,42 @@ class PenaltyGame {
             message += ' 💪 Keep practicing!';
         }
 
-        message += '\n\nInvite your friends to beat your score!';
-
-        this.showMessage(message, '');
+        this.messageEl.innerHTML = message + '<br><br><span id="shareBtn" style="color: #667eea; text-decoration: underline; font-weight: bold; cursor: pointer;">Invite your friends to beat your score!</span>';
         this.restartBtn.classList.remove('hidden');
         this.disableButtons();
+        
+        // Add share functionality
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            this.shareGame();
+        });
+    }
+
+    shareGame() {
+        const url = 'https://oliverfecko.github.io/ideathon2026_football/';
+        const text = `I scored ${this.goals} out of ${this.maxShots} in Penalty Shootout! Can you beat my score?`;
+        
+        if (navigator.share) {
+            // Use native share API (works on mobile)
+            navigator.share({
+                title: 'Penalty Shootout Game',
+                text: text,
+                url: url
+            }).catch((error) => {
+                // If share fails or is cancelled, copy to clipboard
+                navigator.clipboard.writeText(url).then(() => {
+                    this.showMessage('Link copied to clipboard! 📋', '');
+                }).catch(() => {
+                    this.showMessage('Share the link: ' + url, '');
+                });
+            });
+        } else {
+            // Fallback for desktop - copy to clipboard
+            navigator.clipboard.writeText(url).then(() => {
+                this.showMessage('Link copied to clipboard! 📋', '');
+            }).catch(() => {
+                this.showMessage('Share the link: ' + url, '');
+            });
+        }
     }
 
     restart() {
