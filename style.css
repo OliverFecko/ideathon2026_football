@@ -169,12 +169,14 @@ h1 {
     z-index: 5;
 }
 
-.goalkeeper > .right-glove {
+.glove-right {
     position: absolute;
     top: 8px;
-    right: -25px;
-    font-size: 24px;
-    transform: scaleX(-1);
+    right: -15px;
+    width: 24px;
+    height: 24px;
+    transform: scaleX(-1) rotate(-15deg);
+    pointer-events: none;
 }
 
 .goalkeeper::before {
@@ -191,12 +193,14 @@ h1 {
     border: 2px solid #ff9800;
 }
 
-.goalkeeper::after {
-    content: '🧤';
+.glove-left {
     position: absolute;
     top: 8px;
-    left: -25px;
-    font-size: 24px;
+    left: -15px;
+    width: 24px;
+    height: 24px;
+    transform: rotate(-15deg);
+    pointer-events: none;
 }
 
 .goalkeeper.jump-left {
